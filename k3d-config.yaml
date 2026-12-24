@@ -53,6 +53,9 @@ options:
       - arg: --etcd-arg=auto-compaction-retention=1h
         nodeFilters:
           - server:*
+      - arg: --etcd-expose-metrics # http://<server IP>:2381/metrics
+        nodeFilters:
+          - server:*
       - arg: --kube-apiserver-arg=request-timeout=300s
         nodeFilters:
           - server:*
