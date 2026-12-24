@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "GlueLB in the README's install command. The chart has the same version as the image, without the v.",
+      "managerFilePatterns": [
+        "/^README\\.md$/"
+      ],
+      "matchStrings": [
+        "--version [0-9.]+ --set image\\.tag=(?<currentValue>v[0-9.]+)@(?<currentDigest>sha256:[a-f0-9]+)"
+      ],
+      "depNameTemplate": "ghcr.io/glueops/gluelb",
+      "datasourceTemplate": "docker",
+      "autoReplaceStringTemplate": "--version {{{replace '^v' '' newValue}}} --set image.tag={{{newValue}}}@{{{newDigest}}}"
+    }
+  ]
+}
