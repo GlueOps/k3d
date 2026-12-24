@@ -23,5 +23,7 @@ default: true
 namespaces:
   - glueops-core-public-traefik
   - glueops-core-platform-traefik
+image:
+  tag: v0.2.1@sha256:879ba2ee6ad88eff8c44263b96dc464f66a7caa087360428e995c9d3df3ada2d # change together with --version
 VALUES
 ```
