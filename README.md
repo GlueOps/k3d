@@ -16,4 +16,8 @@ k3d cluster delete captain || true && docker network rm k3d-glueops-net || true 
 
 Run the request for new chisel nodes and then take the output to run against your k3ds cluster: https://tools.glueopshosted.rocks/docs#/default/create_chisel_nodes_v1_chisel_post
 
+## Notes
 
+- The cluster runs one server with embedded etcd, tuned like [GlueKube](https://github.com/GlueOps/GlueKube). To defragment it, run `k3d-etcd-defrag` in a codespace.
+- **After a VM reboot the API may not come back.** Docker can give the server a different IP, and etcd only starts on the one it was created with. Recreate the cluster with the command above.
+- The kernel tuning (sysctls) comes from the codespace VM, not from here. On your own server, set it up yourself: see [`developer-setup.sh`](https://github.com/GlueOps/codespaces/blob/main/developer-setup.sh).
