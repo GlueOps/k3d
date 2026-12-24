@@ -14,11 +14,11 @@ Run:
 k3d cluster delete captain || true && docker network rm k3d-glueops-net || true && docker network create --driver bridge --opt com.docker.network.driver.mtu=1400 k3d-glueops-net && curl https://raw.githubusercontent.com/GlueOps/k3d/main/k3d-config.yaml -o k3d-config.yaml && k3d cluster create --config k3d-config.yaml && bash <(curl -sL https://raw.githubusercontent.com/GlueOps/k3d/main/add-machineid.sh)
 ```
 
-Install [GlueLB](https://github.com/GlueOps/gluelb), which gives the cluster's load balancers public addresses. Set `zone` to the DNS zone of your GlueLB edges; the captain's domain must be in their `allowDomains`. You need at least two edges, one per load balancer; if you don't have them, [set them up first](https://github.com/GlueOps/gluelb/blob/main/docs/run-an-edge.md).
+Install [GlueLB](https://github.com/GlueOps/gluelb), which gives the cluster's load balancers public addresses. It uses our shared edges, which allow captains under `onglueops.com` and `onglueops.rocks`. To use [your own edges](https://github.com/GlueOps/gluelb/blob/main/docs/run-an-edge.md), change `zone`; you need at least two, one per load balancer.
 ```bash
 helm upgrade --install gluelb oci://ghcr.io/glueops/charts/gluelb --version 0.2.1 \
   --kube-context k3d-captain --namespace glueops-core-gluelb --create-namespace -f - <<'VALUES'
-zone: edge.example.com
+zone: gluelb-edges.glueopshosted.com
 default: true
 namespaces:
   - glueops-core-public-traefik
