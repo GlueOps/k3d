@@ -14,6 +14,14 @@ Run:
 k3d cluster delete captain || true && docker network rm k3d-glueops-net || true && docker network create --driver bridge --opt com.docker.network.driver.mtu=1400 k3d-glueops-net && curl https://raw.githubusercontent.com/GlueOps/k3d/main/k3d-config.yaml -o k3d-config.yaml && k3d cluster create --config k3d-config.yaml && bash <(curl -sL https://raw.githubusercontent.com/GlueOps/k3d/main/add-machineid.sh)
 ```
 
-Run the request for new chisel nodes and then take the output to run against your k3ds cluster: https://tools.glueopshosted.rocks/docs#/default/create_chisel_nodes_v1_chisel_post
-
-
+Install [GlueLB](https://github.com/GlueOps/gluelb), which gives the cluster's load balancers public addresses. Set `zone` to the DNS zone of your GlueLB edges; the captain's domain must be in their `allowDomains`. Without edges yet, [set them up first](https://github.com/GlueOps/gluelb/blob/main/docs/run-an-edge.md).
+```bash
+helm upgrade --install gluelb oci://ghcr.io/glueops/charts/gluelb --version 0.2.1 \
+  --kube-context k3d-captain --namespace glueops-core-gluelb --create-namespace -f - <<'VALUES'
+zone: edge.example.com
+default: true
+namespaces:
+  - glueops-core-public-traefik
+  - glueops-core-platform-traefik
+VALUES
+```
