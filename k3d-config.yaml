@@ -23,8 +23,51 @@ registries:
 options:
   k3d:
     disableLoadbalancer: true
+  runtime:
+    ulimits: # GlueKube's containerd LimitNOFILE; pods would otherwise get a soft limit of 1024
+      - name: nofile
+        soft: 1048576
+        hard: 1048576
   k3s:
     extraArgs:
+      # etcd instead of SQLite, then the etcd and control-plane tuning from GlueKube's
+      # ansible/roles/master/templates/kubeadm-stacked-config.yaml.j2
+      - arg: --cluster-init
+        nodeFilters:
+          - server:*
+      - arg: --etcd-arg=quota-backend-bytes=8589934592
+        nodeFilters:
+          - server:*
+      - arg: --etcd-arg=heartbeat-interval=250
+        nodeFilters:
+          - server:*
+      - arg: --etcd-arg=election-timeout=1250
+        nodeFilters:
+          - server:*
+      - arg: --etcd-arg=snapshot-count=20000
+        nodeFilters:
+          - server:*
+      - arg: --etcd-arg=max-request-bytes=33554432
+        nodeFilters:
+          - server:*
+      - arg: --etcd-arg=auto-compaction-retention=1h
+        nodeFilters:
+          - server:*
+      - arg: --etcd-expose-metrics # http://<server IP>:2381/metrics
+        nodeFilters:
+          - server:*
+      - arg: --kube-apiserver-arg=request-timeout=300s
+        nodeFilters:
+          - server:*
+      - arg: --kube-controller-manager-arg=concurrent-deployment-syncs=20
+        nodeFilters:
+          - server:*
+      - arg: --kube-controller-manager-arg=concurrent-endpoint-syncs=10
+        nodeFilters:
+          - server:*
+      - arg: --kube-controller-manager-arg=concurrent-gc-syncs=30
+        nodeFilters:
+          - server:*
       - arg: --disable=cloud-controller
         nodeFilters:
           - server:*
