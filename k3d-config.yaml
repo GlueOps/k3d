@@ -9,7 +9,7 @@ kubeAPI: # same as `--api-port myhost.my.domain:6443` (where the name would reso
   host: "127.0.0.1" # important for the `server` setting in the kubeconfig
   hostIP: "127.0.0.1" # where the Kubernetes API will be listening on
   hostPort: "6443" # where the Kubernetes API listening port will be mapped to on your host system
-image: dockerhub.repo.gpkg.io/rancher/k3s:v1.35.11-k3s1@sha256:3bbeca94f0c61095d6426f42985d54f0d287bdacb24234041df12533a2ce133e
+image: dockerhub.repo.gpkg.io/rancher/k3s:v1.36.8-k3s1@sha256:be6b5f16c4979560eb7a6450470bff646e84e7c1f00d6cfc473c6c0894b2a834
 env:
   - envVar: K3S_DEBUG=true
     nodeFilters:
