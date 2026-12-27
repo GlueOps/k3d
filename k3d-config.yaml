@@ -80,6 +80,16 @@ options:
       - arg: --disable=servicelb
         nodeFilters:
           - server:*
+      # The taints a real cluster has. Agents 0 and 5 have none.
+      - arg: --node-taint=node-role.kubernetes.io/control-plane:NoSchedule
+        nodeFilters:
+          - server:*
+      - arg: --node-taint=glueops.dev/role=glueops-platform:NoSchedule
+        nodeFilters:
+          - agent:1,2,3
+      - arg: --node-taint=glueops.dev/role=glueops-platform-argocd-app-controller:NoSchedule
+        nodeFilters:
+          - agent:4
     nodeLabels:
       - label: glueops.dev/role=glueops-platform 
         nodeFilters:
