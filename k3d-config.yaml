@@ -4,7 +4,7 @@ metadata:
   name: captain
 network: k3d-glueops-net
 servers: 1
-agents: 6
+agents: 5
 kubeAPI: # same as `--api-port myhost.my.domain:6443` (where the name would resolve to 127.0.0.1)
   host: "127.0.0.1" # important for the `server` setting in the kubeconfig
   hostIP: "127.0.0.1" # where the Kubernetes API will be listening on
@@ -80,20 +80,14 @@ options:
       - arg: --disable=servicelb
         nodeFilters:
           - server:*
-      # The taints a real cluster has. Agents 0 and 5 have none.
+      # The taints a real cluster has. Agents 0 and 4 have none.
       - arg: --node-taint=node-role.kubernetes.io/control-plane:NoSchedule
         nodeFilters:
           - server:*
       - arg: --node-taint=glueops.dev/role=glueops-platform:NoSchedule
         nodeFilters:
           - agent:1,2,3
-      - arg: --node-taint=glueops.dev/role=glueops-platform-argocd-app-controller:NoSchedule
-        nodeFilters:
-          - agent:4
     nodeLabels:
       - label: glueops.dev/role=glueops-platform 
         nodeFilters:
           - agent:1,2,3
-      - label: glueops.dev/role=glueops-platform-argocd-app-controller
-        nodeFilters:
-          - agent:4

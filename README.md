@@ -18,7 +18,7 @@ This also installs [GlueLB](https://github.com/GlueOps/gluelb), which gives the 
 
 ## Notes
 
-- The nodes are tainted like a real cluster: the control plane, the platform nodes (agents 1 to 3) and the Argo CD application controller's node (agent 4). Your own apps run on agents 0 and 5, unless they tolerate a taint.
+- The nodes are tainted like a real cluster: the control plane and the platform nodes (agents 1 to 3). Your own apps run on agents 0 and 4, unless they tolerate a taint.
 - The cluster runs one server with embedded etcd, tuned like [GlueKube](https://github.com/GlueOps/GlueKube). To defragment it, run `k3d-etcd-defrag` in a codespace.
 - `add-machineid.sh` also pins each node's IP, because etcd only starts on the IP it was created with. Without it, the API may not come back after a VM reboot. It needs Docker 29.1 or newer, which new codespaces have.
 - The kernel tuning (sysctls) comes from the codespace VM, not from here. On your own server, set it up yourself: see [`developer-setup.sh`](https://github.com/GlueOps/codespaces/blob/main/developer-setup.sh).
